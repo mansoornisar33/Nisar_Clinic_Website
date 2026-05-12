@@ -1,40 +1,48 @@
 import Link from "next/link";
+import { useLanguage } from "../context/LanguageContext";
 
-const services = [
-    {
-        title: "Dr.Iftekhar Ahmad Nisar",
-        desc: "ENT Specialist: Ear, Nose, Throat",
-        img: "/dr_ifte.jpeg",
-        link: "/dr_ifte",
-        job: "Ajel Ibne-Sina Hostpital Kabul",
-    },
-    {
-        title: "Dr.Riaz Ahmad Nisar",
-        desc: "Advanced brain and nervous system treatments.",
-        img: "/dr_riaz.jpeg",
-        link: "/services/neurology",
-        job: "Merman Malali Hospital Jalalbad",
-    },
-    {
-        title: "Dr.Ayaz Ahmad Nisar",
-        desc: "Care for infants, children, and teens.",
-        img: "/dr_ayaz.jpeg",
-        link: "/services/pediatrics",
-        job: "",
-    },
-    {
-        title: "Drs.Dewa Nisar",
-        desc: "Bone and joint specialist treatments.",
-        img: "/picture1.jfif",
-        link: "/services/orthopedics",
-        job: "Public Hospital jalalabad",
-    },
-];
+
 
 export default function Services() {
+    const { t, language } = useLanguage();
+
+    const services = [
+        {
+            title: t.Ifte.title,
+            desc: t.Ifte.desc,
+            img: "/dr_ifte.jpeg",
+            link: "/dr_ifte",
+            job: "Ajel Ibne-Sina Hostpital Kabul",
+        },
+        {
+            title: t.Riaz.title,
+            desc: t.Riaz.desc,
+            img: "/dr_riaz.jpeg",
+            link: "/services/neurology",
+            job: "Merman Malali Hospital Jalalbad",
+        },
+        {
+            title: t.Ayaz.title,
+            desc: t.Ayaz.desc,
+            img: "/dr_ayaz.jpeg",
+            link: "/services/pediatrics",
+            job: "",
+        },
+        {
+            title: t.Dewa.title,
+            desc: t.Dewa.desc,
+            img: "/picture1.jfif",
+            link: "/services/orthopedics",
+            job: "Public Hospital jalalabad",
+        },
+    ];
+
+
+
+
     return (
 
-        <div className="mt-56 md:mt-0">
+        <div className="mt-56 md:mt-0" dir={language === "ps" ? "rtl" : "ltr"}>
             <div className=" mx-auto px-6 py-12 flex justify-around bg-[#61a5c2]">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl  ">
 
@@ -59,15 +67,16 @@ export default function Services() {
                                         {service.desc}
                                     </p>
 
-                                    <p className="text-gray-600 text-sm mt-2">
+                                    {/* <p className="text-gray-600 text-sm mt-2">
                                         {service.job}
-                                    </p>
+                                    </p> */}
                                 </div>
 
                                 {/* Button INSIDE card at bottom */}
-                                <button className="w-full bg-[#2c7da0] text-white font-semibold px-4 py-2 rounded-full shadow-md hover:bg-[#01497c] transition">
-                                    Contact Me
+                                <button onClick={() => router.push("/contact")} className="w-full bg-[#2c7da0] text-white font-semibold px-4 py-2 rounded-full shadow-md hover:bg-[#01497c] transition">
+                                    {t.contact_me}
                                 </button>
+
 
                             </div>
 

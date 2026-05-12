@@ -1,0 +1,64 @@
+{
+  "home": "Home",
+  "about": "About",
+  "services": "Services",
+  "contact": "Contact",
+  "appointment": "Book Appointment",
+  "title": "Nisar",
+  "title_1": "Clinic",
+  "hero": {
+    "welcome": "Welcome to Nisar Clinic",
+    "welcome_para": "Advanced healthcare with experienced doctors, modern equipment, and patient-first care you can trust.",
+    "book_applointment": "Book Appointment",
+    "learn_more": "Learn More"
+  },
+  "Ifte": {
+    "title": "Dr Iftekhar Ahmad Nisar",
+    "desc": "ENT Specialist, Ear Treatment, Nose treatment, Throat treatment"
+  },
+  "Riaz": {
+    "title": "Dr Riaz Ahmad Nisar",
+    "desc": "Pediatric (Children) Specialist, MBBS, MD, RMP, DCH"
+  },
+  "Ayaz": {
+    "title": "Dr Ayaz Ahmad Nisar",
+    "desc": "Darmatalogist & Cosmitalogist, MD, MBBS"
+  },
+  "Dewa": {
+    "title": "Drs Dewa Rahimi Nisar",
+    "desc": "MBBS, MD, Ultrasound Specialist"
+  },
+  "patients_case_1": {
+    "title": "Solved Cases of ",
+    "title_1": "Patients",
+    "deseas": "Professional Healthcare",
+    "info": "We provide high-quality medical services with experienced doctors, modern equipment, and patient-focused care."
+  },
+  "patients_case_2": {
+    "deseas": "Professional Healthcare",
+    "info": "We provide high-quality medical services with experienced doctors, modern equipment, and patient-focused care."
+  },
+  "patients_case_3": {
+    "deseas": "Professional Healthcare",
+    "info": "We provide high-quality medical services with experienced doctors, modern equipment, and patient-focused care."
+  },
+  "contact_me": "Contact Me",
+  "about_page": {
+    "title": "Modern Healthcare",
+    "title_1": "Nisar Clinic",
+    "desc": "Nisar Clinic provides advanced ENT, Pediatric, and Dermatology & Cosmatalogy services with modern equipment, experienced doctors, and patient-centered care.",
+    "philosophy": "Our Philosophy",
+    "phio_desc": "At Nisar Clinic, we believe healthcare should be compassionate, modern, and accessible. Our mission is to deliver trusted medical care with professionalism, empathy, and advanced treatment methods.",
+    "our_specia": "Meet Our Specialists",
+    "special_desc": "Experienced doctors committed to exceptional patient care"
+  },
+  "footer": {
+    "title": "Nisar Clinic",
+    "desc": "Providing trusted healthcare with experienced doctors and modern facilities.",
+    "quick_links": "Quick Links",
+    "contact_details": "Nangarhar, Afghanistan",
+    "location": "Location",
+    "address": "Near nangrhar High school, Infront of Godam Sangii, Nisar Clinic",
+    "visit": "Visit Us"
+  }
+}

@@ -3,15 +3,17 @@
 import { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { useLanguage } from "../context/LanguageContext";
 
 export default function Navbar() {
     const [isOpen, setIsOpen] = useState(false);
+    const { t, language, setLanguage } = useLanguage();
 
     // 👉 Example appointment count (later you can fetch from API)
     const appointmentCount = 3;
 
     return (
-        <nav className="bg-white/90 backdrop-blur-md shadow-sm border-b sticky top-0 z-50">
+        <nav className="bg-white/90 backdrop-blur-md shadow-sm border-b sticky top-0 z-50" dir={language === "ps" ? "rtl" : "ltr"}>
 
             <div className="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
 
@@ -25,8 +27,8 @@ export default function Navbar() {
                         className="rounded-full shadow-sm"
                     />
 
-                    <h1 className="text-xl font-bold text-blue-700 tracking-tight">
-                        Nisar <span className="text-sky-500">Clinic</span>
+                    <h1 className="text-3xl font-bold text-blue-700 tracking-tight">
+                        {t.title} <span className="text-sky-500">{t.title_1}</span>
                     </h1>
                 </div>
 
@@ -34,19 +36,19 @@ export default function Navbar() {
                 <ul className="hidden md:flex gap-8 items-center text-gray-600 font-medium">
 
                     <li className="hover:text-blue-600 transition">
-                        <Link href="/">Home</Link>
+                        <Link href="/">{t.home}</Link>
                     </li>
 
                     <li className="hover:text-blue-600 transition">
-                        <Link href="/about">About</Link>
+                        <Link href="/about">{t.about}</Link>
                     </li>
 
                     <li className="hover:text-blue-600 transition">
-                        <Link href="/services">Services</Link>
+                        <Link href="/services">{t.services}</Link>
                     </li>
 
                     <li className="hover:text-blue-600 transition">
-                        <Link href="/contact">Contact</Link>
+                        <Link href="/contact">{t.contact}</Link>
                     </li>
 
                 </ul>
@@ -76,6 +78,14 @@ export default function Navbar() {
                     >
                         Book Appointment
                     </Link>
+                    <button
+                        onClick={() =>
+                            setLanguage(language === "ps" ? "en" : "ps")
+                        }
+                        className="bg-blue-600 text-white px-4 py-2 rounded-lg"
+                    >
+                        {language === "ps" ? "English" : "پښتو"}
+                    </button>
 
                 </div>
 
@@ -95,10 +105,20 @@ export default function Navbar() {
 
                     <ul className="flex flex-col gap-3 text-gray-700 font-medium">
 
-                        <li><Link href="/">Home</Link></li>
-                        <li><Link href="/about">About</Link></li>
-                        <li><Link href="/services">Services</Link></li>
-                        <li><Link href="/contact">Contact</Link></li>
+                        <li><Link href="/">{t.home}</Link></li>
+                        <li><Link href="/about">{t.about}</Link></li>
+                        <li><Link href="/services">{t.services}</Link></li>
+                        <li><Link href="/contact">{t.contact}</Link></li>
+                        <li>
+                            <button
+                                onClick={() =>
+                                    setLanguage(language === "ps" ? "en" : "ps")
+                                }
+                                className="bg-blue-600 text-white px-4 py-2 rounded-lg"
+                            >
+                                {language === "ps" ? "English" : "پښتو"}
+                            </button>
+                        </li>
 
                         <li className="flex items-center gap-2">
                             <Link href="/appointments">Appointments</Link>

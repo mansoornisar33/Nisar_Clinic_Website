@@ -1,13 +1,16 @@
+"use client"
 import Image from "next/image";
 import Navbar from './components/navbar'
 import Services from './components/doctor_info'
 import Footer from './components/footer'
 import Patients_Results from './components/patients_results'
+import { useLanguage } from "./context/LanguageContext";
 
 export default function Home() {
+  const { t, language, setLanguage } = useLanguage();
   return (
     <>
-      <div className="bg-linear-to-br from-blue-50 via-sky-100 to-blue-200 min-h-screen">
+      <div className="bg-linear-to-br from-blue-50 via-sky-100 to-blue-200 min-h-screen" dir={language === "ps" ? "rtl" : "ltr"}>
         <Navbar />
         <div className="h-[calc(100vh-6rem)] ">
           {/* PICTURE AND DISCRIPTION OF CLINIC */}
@@ -24,21 +27,22 @@ export default function Home() {
                 </div>
 
                 <h1 className="text-3xl md:text-5xl font-extrabold leading-tight text-blue-900">
-                  Welcome to <span className="text-sky-600">Nisar Clinic</span>
+                  {t.hero.welcome}
+                  {/* Welcome to <span className="text-sky-600">Nisar Clinic</span> */}
                 </h1>
 
                 <p className="text-blue-800/70 md:max-w-lg sm:max-w-md text-base md:text-lg">
-                  Advanced healthcare with experienced doctors, modern equipment, and patient-first care you can trust.
+                  {t.hero.welcome_para}
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
                   <button className="bg-[#2c7da0] text-white font-semibold px-6 py-3 rounded-full shadow-md hover:bg-[#01497c] transition">
-                    Book Appointment
+                    {t.hero.book_applointment}
                   </button>
 
-                  <button className="border border-sky-500 text-sky-600 font-semibold px-6 py-3 rounded-full hover:bg-sky-50 transition">
-                    Learn More
-                  </button>
+                  {/* <button className="border border-sky-500 text-sky-600 font-semibold px-6 py-3 rounded-full hover:bg-sky-50 transition">
+                    {t.hero.learn_more}
+                  </button> */}
                 </div>
 
               </div>
@@ -55,7 +59,7 @@ export default function Home() {
 
                 {/* Main image */}
                 <img
-                  src="/picture1.jfif"
+                  src="/dr_ifte.jpeg"
                   alt="Clinic"
                   className="relative rounded-3xl shadow-lg w-90 sm:w-105 md:w-130 h-auto object-cover"
                 />

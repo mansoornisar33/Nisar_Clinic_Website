@@ -6,56 +6,49 @@ import Footer from '../components/footer'
 import Link from 'next/link'
 // import { Phone, User, } from "lucide-react";
 import { FaFacebookF, FaWhatsapp, FaInstagram } from "react-icons/fa";
+import { Phone, MessageCircle, Star, Users, Stethoscope, Award } from "lucide-react";
+import { motion } from "framer-motion";
+import { useLanguage } from '../context/LanguageContext';
 
 // app/about/page.js
 
-
-import {
-    Phone,
-    MessageCircle,
-    Star,
-    Users,
-    Stethoscope,
-    Award
-} from "lucide-react";
-
-import { motion } from "framer-motion";
-
 export default function AboutPage() {
+
+    const { t, language } = useLanguage()
 
     const doctors = [
         {
-            name: "Dr. Iftekhar Ahmad Nisar",
+            name: t.Ifte.title,
             specialty: "ENT Specialist",
             image: "/dr_ifte.jpeg",
             patients: "8000+ Patients",
             experience: "15+ Years Experience",
             description:
-                "Advanced diagnosis and treatment for ear, nose, and throat conditions with modern healthcare solutions.",
+                t.Ifte.desc,
             facebook: "https://www.facebook.com/share/1Dr5APgFYE/?mibextid=wwXIfr",
             instagram: ""
         },
 
         {
-            name: "Dr. Riaz",
+            name: t.Riaz.title,
             specialty: "Pediatric Specialist",
             image: "/dr_riaz.jpeg",
             patients: "5000+ Children Treated",
             experience: "12+ Years Experience",
             description:
-                "Dedicated child healthcare specialist providing compassionate pediatric care and vaccinations.",
+                t.Riaz.desc,
             facebook: "",
             instagram: ""
         },
 
         {
-            name: "Dr. Ayaz",
-            specialty: "Dermatologist",
+            name: t.Ayaz.title,
+            specialty: "Dermatologist & Cosmitalogist",
             image: "/dr_ayaz.jpeg",
             patients: "7000+ Skin Treatments",
             experience: "10+ Years Experience",
             description:
-                "Expert dermatologist specializing in PRP, hair transplant, acne treatment, and skin rejuvenation.",
+                t.Ayaz.desc,
             facebook: "https://www.facebook.com/share/14bdWV87C8K/?mibextid=wwXIfr",
             instagram: ""
         }
@@ -102,7 +95,7 @@ export default function AboutPage() {
     return (
         <>
             <Navbar />
-            <div className="bg-gradient-to-br from-blue-50 via-sky-50 to-gray-100 overflow-hidden">
+            <div className="bg-gradient-to-br from-blue-50 via-sky-50 to-gray-100 overflow-hidden" dir={language == "ps" ? "rtl" : "ltr"}>
 
                 {/* HERO SECTION */}
                 <section className="min-h-screen flex items-center justify-center px-6 py-20">
@@ -140,13 +133,12 @@ export default function AboutPage() {
                             </div>
 
                             <h1 className="text-4xl md:text-6xl font-bold text-blue-950 mt-6 leading-tight">
-                                Modern Healthcare
-                                <span className="text-sky-600"> Nisar Clinic</span>
+                                {t.about_page.title}
+                                <span className="text-sky-600">{t.about_page.title_1}</span>
                             </h1>
 
                             <p className="text-gray-600 text-lg mt-6 leading-relaxed">
-                                Nisar Clinic provides advanced ENT, Pediatric, and Dermatology & Cosmatalogy services
-                                with modern equipment, experienced doctors, and patient-centered care.
+                                {t.about_page.desc}
                             </p>
 
                             {/* STATS */}
@@ -168,7 +160,7 @@ export default function AboutPage() {
                             {/* BUTTONS */}
                             <div className="flex flex-wrap gap-4 mt-10">
                                 <button className="bg-blue-700 text-white px-8 py-4 rounded-full shadow-lg hover:bg-blue-800 transition">
-                                    Book Appointment
+                                    {t.appointment}
                                 </button>
                             </div>
                         </motion.div>
@@ -188,13 +180,11 @@ export default function AboutPage() {
                     >
 
                         <h2 className="text-4xl font-bold text-blue-950">
-                            Our Philosophy
+                            {t.about_page.philosophy}
                         </h2>
 
                         <p className="text-gray-600 text-xl mt-8 leading-relaxed">
-                            “At Nisar Clinic, we believe healthcare should be compassionate,
-                            modern, and accessible. Our mission is to deliver trusted medical
-                            care with professionalism, empathy, and advanced treatment methods.”
+                            “{t.about_page.philo_desc}”
                         </p>
 
                     </motion.div>
@@ -207,11 +197,11 @@ export default function AboutPage() {
                     <div className="text-center mb-20">
 
                         <h2 className="text-4xl font-bold text-blue-950">
-                            Meet Our Specialists
+                            {t.about_page.our_specia}
                         </h2>
 
                         <p className="text-gray-600 mt-4">
-                            Experienced doctors committed to exceptional patient care.
+                            {t.about_page.special_desc}
                         </p>
 
                     </div>
